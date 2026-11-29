@@ -1,0 +1,375 @@
+
+
+<!DOCTYPE html>
+
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#090d18">
+
+<title>RamsStore - Digital Products</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{
+
+ margin:0;background:#090d18;color:#f5f7ff;
+
+ font-family:Arial,sans-serif;
+
+}
+
+header{
+
+ padding:20px 6%;display:flex;
+
+ justify-content:space-between;align-items:center;
+
+ border-bottom:1px solid #20283a;
+
+}
+
+.logo{font-size:23px;font-weight:800}
+
+.logo span{color:#8b7cff}
+
+nav a{color:#b9c1d5;text-decoration:none;margin-left:18px;font-size:13px}
+
+.hero{
+
+ padding:75px 7% 65px;
+
+ background:radial-gradient(ellipse at 80% 20%,#33266b 0%,#11182b 40%,#090d18 75%);
+
+}
+
+.tag{color:#a99aff;font-size:12px;letter-spacing:2px}
+
+h1{font-size:clamp(38px,8vw,65px);line-height:1.08;margin:20px 0}
+
+h1 span{color:#9b8aff}
+
+.hero p{color:#aeb8ce;line-height:1.8;max-width:490px}
+
+.btn{
+
+ display:inline-block;background:#8069f5;color:white;
+
+ padding:14px 23px;border-radius:9px;
+
+ text-decoration:none;font-weight:bold;margin-top:15px;
+
+ border:0;cursor:pointer;
+
+}
+
+section{padding:45px 6%}
+
+.section-title{font-size:26px;margin-bottom:8px}
+
+.sub{color:#8f9bb2;font-size:14px}
+
+.search{
+
+ width:100%;padding:15px;border-radius:10px;
+
+ background:#151d2d;border:1px solid #303c53;
+
+ color:white;margin:25px 0;
+
+}
+
+.categories{display:flex;gap:10px;flex-wrap:wrap}
+
+.cat{
+
+ background:#192236;color:#cbd3e5;
+
+ border:1px solid #303c53;border-radius:30px;
+
+ padding:10px 16px;cursor:pointer;
+
+}
+
+.cat.active{background:#7661e9;color:white}
+
+.grid{
+
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+ gap:18px;margin-top:25px;
+
+}
+
+.card{
+
+ background:#141c2c;border:1px solid #29344a;
+
+ border-radius:15px;overflow:hidden;
+
+}
+
+.product-art{
+
+ height:145px;display:flex;align-items:center;
+
+ justify-content:center;font-size:46px;
+
+ background:linear-gradient(135deg,#25204a,#172c49);
+
+}
+
+.card-content{padding:19px}
+
+.card h3{margin:8px 0}
+
+.card p{color:#9eabc2;font-size:13px;line-height:1.6}
+
+.price{font-size:20px;font-weight:bold;color:#b4a5ff;margin:15px 0}
+
+.buy{
+
+ display:block;text-align:center;padding:12px;
+
+ border-radius:8px;background:#7863ed;
+
+ color:white;text-decoration:none;font-weight:bold;
+
+}
+
+footer{
+
+ border-top:1px solid #253047;
+
+ padding:30px 6%;color:#8290a8;
+
+ font-size:13px;line-height:1.8;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+ <div class="logo">Rams<span>Store</span></div>
+
+ <nav><a href="#home">Home</a><a href="#products">Produk</a></nav>
+
+</header>
+
+<div class="hero" id="home">
+
+ <div class="tag">WELCOME TO RAMSSTORE</div>
+
+ <h1>Upgrade Your<br><span>Digital Life.</span></h1>
+
+ <p>Temukan software dan file digital pilihan untuk membantu pekerjaan, kreativitas, dan produktivitasmu.</p>
+
+ <a href="#products" class="btn">Jelajahi Produk →</a>
+
+</div>
+
+<section id="products">
+
+ <h2 class="section-title">Produk Digital</h2>
+
+ <div class="sub">Temukan produk digital favoritmu.</div>
+
+ <input class="search" id="search"
+
+ placeholder="Cari produk digital...">
+
+ <div class="categories">
+
+  <button class="cat active" data-cat="Semua">Semua</button>
+
+  <button class="cat" data-cat="Software">Software</button>
+
+  <button class="cat" data-cat="File Digital">File Digital</button>
+
+  <button class="cat" data-cat="Template">Template</button>
+
+ </div>
+
+ <div class="grid" id="grid"></div>
+
+</section>
+
+<footer>
+
+ <b>RamsStore</b><br>
+
+ Digital Products & Software<br>
+
+ © 2026 RamsStore. All rights reserved.
+
+</footer>
+
+<script>
+
+const WHATSAPP_NUMBER = "";
+
+const products = [
+
+ {
+
+  name:"Software Toolkit",
+
+  category:"Software",
+
+  price:49000,
+
+  icon:"💻",
+
+  desc:"Paket software pilihan untuk produktivitas digital."
+
+ },
+
+ {
+
+  name:"Digital Assets Pack",
+
+  category:"File Digital",
+
+  price:29000,
+
+  icon:"📦",
+
+  desc:"Kumpulan file digital untuk kebutuhan kreatif."
+
+ },
+
+ {
+
+  name:"Premium Template",
+
+  category:"Template",
+
+  price:39000,
+
+  icon:"🎨",
+
+  desc:"Template digital modern dan mudah digunakan."
+
+ }
+
+];
+
+let activeCategory = "Semua";
+
+function rupiah(n){
+
+ return new Intl.NumberFormat("id-ID",{
+
+  style:"currency",currency:"IDR",
+
+  maximumFractionDigits:0
+
+ }).format(n);
+
+}
+
+function render(){
+
+ const search = document.getElementById("search").value.toLowerCase();
+
+ const filtered = products.filter(p =>
+
+  (activeCategory==="Semua" || p.category===activeCategory) &&
+
+  (p.name.toLowerCase().includes(search) ||
+
+   p.desc.toLowerCase().includes(search))
+
+ );
+
+ document.getElementById("grid").innerHTML =
+
+ filtered.map((p,i)=>`
+
+ <article class="card">
+
+  <div class="product-art">${p.icon}</div>
+
+  <div class="card-content">
+
+   <small>${p.category}</small>
+
+   <h3>${p.name}</h3>
+
+   <p>${p.desc}</p>
+
+   <div class="price">${rupiah(p.price)}</div>
+
+   <a class="buy" href="#" onclick="buyProduct(${products.indexOf(p)});return false">Beli Sekarang</a>
+
+  </div>
+
+ </article>
+
+ `).join("") || "<p>Produk tidak ditemukan.</p>";
+
+}
+
+function buyProduct(index){
+
+ const p = products[index];
+
+ if(!WHATSAPP_NUMBER){
+
+  alert("Nomor WhatsApp toko belum diatur. Hubungi admin RamsStore.");
+
+  return;
+
+ }
+
+ const message = encodeURIComponent(
+
+  "Halo RamsStore, saya ingin membeli "+p.name+
+
+  " dengan harga "+rupiah(p.price)
+
+ );
+
+ window.open("https://wa.me/"+WHATSAPP_NUMBER+
+
+  "?text="+message,"_blank");
+
+}
+
+document.getElementById("search").addEventListener("input",render);
+
+document.querySelectorAll(".cat").forEach(btn=>{
+
+ btn.addEventListener("click",()=>{
+
+  document.querySelectorAll(".cat").forEach(b=>b.classList.remove("active"));
+
+  btn.classList.add("active");
+
+  activeCategory=btn.dataset.cat;
+
+  render();
+
+ });
+
+});
+
+render();
+
+</script>
+
+</body>
+
+</html>
